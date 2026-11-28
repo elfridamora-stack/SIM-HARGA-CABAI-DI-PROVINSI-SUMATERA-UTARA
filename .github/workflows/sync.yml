@@ -26,5 +26,5 @@ jobs:
 
       - name: Sync data PIHPS
         env:
-          DATAWAREHOUSE_URL: ${{ secrets.DATAWAREHOUSE_URL }}
+  DATAWAREHOUSE_URL: ${{ secrets.DB_SUMUT_CABAI }}
         run: python sync.py
