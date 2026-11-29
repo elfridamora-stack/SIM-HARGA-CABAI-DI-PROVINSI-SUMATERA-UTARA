@@ -99,10 +99,17 @@ def load_data(database_url):
         df = pd.read_sql_query(query, conn)
     finally:
         conn.close()
-          filtered = filtered[
+          filtered = df[
+    df["city"].isin(selected_cities)
+    & df["commodity"].isin(selected_commodities)
+    & df["market_type"].isin(selected_market_types)
+].copy()
+
+if isinstance(date_range, tuple) and len(date_range) == 2:
+    start_date, end_date = date_range
+    filtered = filtered[
         filtered["week_start"].dt.date.between(start_date, end_date)
     ]
-
 if filtered.empty:
     st.warning("Tidak ada data untuk kombinasi filter yang dipilih.")
     st.stop()
